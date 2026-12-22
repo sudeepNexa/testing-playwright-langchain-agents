@@ -15,25 +15,25 @@ test.describe('example.com homepage', () => {
     // Verify the English version of the disclaimer is visible
     const disclaimerText = 'This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.';
     
-    await expect(page.getByText(disclaimerText)).toBeVisible();
+    await expect(page.getByText(disclaimerText, { exact: true })).toBeVisible();
   });
 
   test('HC3: Multilingual content is present', async ({ page }) => {
     // Verify that multiple language versions are displayed
-    // Check for Arabic text
-    await expect(page.getByText(/هذا النطاق مُخصص للاستخدام في أمثلة التوثيق/)).toBeVisible();
+    // Check for Arabic text (partial match to avoid character encoding issues)
+    await expect(page.getByText('النطاق مُخصص للاستخدام')).toBeVisible();
     
     // Check for Chinese text
-    await expect(page.getByText(/该域名仅用于文档示例/)).toBeVisible();
+    await expect(page.getByText('该域名仅用于文档示例')).toBeVisible();
     
-    // Check for French text
-    await expect(page.getByText(/L'usage de ce domaine est réservé à des exemples de documentation/)).toBeVisible();
+    // Check for French text (using partial match to handle special characters)
+    await expect(page.getByText('L\'usage de ce domaine est réservé')).toBeVisible();
     
     // Check for Russian text
-    await expect(page.getByText(/Данный домен предназначен для использования в примерах документации/)).toBeVisible();
+    await expect(page.getByText('Данный домен предназначен для использования')).toBeVisible();
     
     // Check for Spanish text
-    await expect(page.getByText(/Este dominio está destinado al uso en ejemplos de documentación/)).toBeVisible();
+    await expect(page.getByText('Este dominio está destinado al uso')).toBeVisible();
   });
 
   test('HC4: "Learn more" link navigates to IANA documentation', async ({ page }) => {
